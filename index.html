@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#8fd0f4">
+<title>Strimo — サポート</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700;900&display=swap');
+
+/* 明るい草原の絵柄（アプリの画面・招待のページ i/ とそろえる。2026-12-06） */
+:root {
+  --bg: #f6f3e8;
+  --cream: #fffdf6;
+  --panel-2: #f3f7f4;
+  --line: #e3ebe5;
+  --ink: #284034;
+  --ink-dim: #5a6e64;
+  --ink-faint: #8a9a91;
+  --green: #3dbe82;
+  --green-deep: #2a9a66;
+  --orange: #ffaa3c;
+  --blue: #5a96f0;
+  --pink: #ff8ca0;
+  --gold: #b07a00;
+  --gold-bg: #fff6dc;
+  --red: #d0485a;
+  --pixel: 'DotGothic16', monospace;
+  --body: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { font-family: var(--body); font-weight: 500; background: var(--bg); color: var(--ink); line-height: 1.85; -webkit-font-smoothing: antialiased; }
+::selection { background: #bfeedd; color: var(--ink); }
+
+/* ───────── hero（草原の絵） ───────── */
+.hero {
+  position: relative; padding: 64px 20px 0; text-align: center; overflow: hidden;
+  background: #8fd0f4 url('./bg.jpg') center 72% / cover no-repeat;
+  image-rendering: pixelated;
+}
+.hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 60px; background: linear-gradient(to top, var(--bg), transparent); pointer-events: none; }
+.hero-content { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 26px 22px 30px; margin-bottom: 70px;
+  background: rgba(255,253,246,.94); border: 4px solid #fff; border-radius: 32px; box-shadow: 0 14px 40px rgba(20,60,40,.25); image-rendering: auto;
+  animation: rise .7s cubic-bezier(.2,.8,.3,1) both; }
+.hero-icon img { width: 230px; max-width: 70%; height: auto; border-radius: 0; box-shadow: none; }
+.hero-icon .app-icon { display: block; width: 84px; height: 84px; margin: 0 auto 6px; border-radius: 20px; box-shadow: 0 6px 16px rgba(20,60,40,.25); }
+.hero h1 { font-family: var(--body); font-weight: 900; font-size: clamp(1.6em, 5vw, 2.2em); letter-spacing: .03em; margin: 8px 0 4px; color: var(--ink); }
+.hero p { color: var(--ink-dim); font-size: 1em; }
+.badge { display: inline-block; margin-top: 14px; padding: 4px 16px; font-size: .8em; font-weight: 700; color: #6b5420; background: var(--gold-bg); border: 2px solid #f0c860; border-radius: 999px; }
+.hpbar { display: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.lang-switch { position: absolute; top: 16px; right: 16px; z-index: 10; }
+.lang-switch a { font-weight: 700; font-size: .85em; color: var(--green-deep); text-decoration: none; padding: 6px 16px; background: #fff; border: 3px solid var(--green); border-radius: 999px; transition: all .15s; }
+.lang-switch a:hover { background: #effaf4; }
+
+/* ───────── 目次 ───────── */
+.quest-nav { max-width: 900px; margin: -46px auto 0; padding: 0 20px; position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.quest-nav a { font-weight: 700; font-size: .82em; color: var(--ink-dim); text-decoration: none; padding: 5px 14px; background: #fff; border: 2px solid var(--line); border-radius: 999px; box-shadow: 0 3px 0 var(--line); transition: all .15s; }
+.quest-nav a:hover, .quest-nav a:focus-visible { color: var(--green-deep); border-color: var(--green); }
+
+/* ───────── 節 = 白いカード ───────── */
+.container { max-width: 900px; margin: 0 auto; padding: 30px 20px 20px; }
+.section { position: relative; margin: 22px 0; padding: 30px 32px 26px; background: var(--cream); border: 3px solid #fff; border-radius: 28px; box-shadow: 0 6px 24px rgba(40,64,52,.08); }
+.section-label { display: inline-block; font-weight: 900; font-size: .72em; letter-spacing: .16em; text-transform: uppercase; color: #fff; background: var(--green); padding: 1px 12px; border-radius: 999px; margin-bottom: 8px; }
+.section h2 { font-weight: 900; font-size: 1.5em; letter-spacing: .02em; color: var(--ink); margin-bottom: 2px; }
+.section .subtitle { color: var(--ink-faint); font-size: .92em; margin-bottom: 16px; }
+.section .subtitle:empty { margin-bottom: 8px; }
+.section > p, .section > ul { margin-bottom: 14px; color: var(--ink); }
+.section > ul, .important ul { padding-left: 1.3em; }
+.section li { margin: 6px 0; }
+.section li::marker { color: var(--green); }
+.section a { color: var(--green-deep); font-weight: 700; text-decoration-color: rgba(42,154,102,.35); text-underline-offset: 3px; }
+.section a:hover { color: var(--green); }
+
+.important { position: relative; margin: 14px 0 14px; padding: 24px 22px 16px; background: var(--gold-bg); border: 2px dashed #f0c860; border-radius: 20px; }
+.important::before { content: '! IMPORTANT'; position: absolute; top: -13px; left: 16px; font-weight: 900; font-size: .72em; letter-spacing: .14em; color: #fff; background: var(--orange); padding: 2px 12px; border-radius: 999px; }
+.important > strong { display: block; margin-bottom: 8px; color: #8a5a00; font-size: 1.04em; }
+.important li strong, .section li strong { color: #8a5a00; }
+
+.note, .contact-note { margin-top: 12px; padding: 16px 20px; background: var(--panel-2); border-radius: 18px; border-left: 6px solid var(--green); }
+.note p, .contact-note p { margin: 4px 0; }
+
+.card-grid, .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 6px; }
+.card, .faq-card { padding: 18px 20px 16px; background: #fff; border: 2px solid var(--line); border-radius: 20px; transition: all .18s; }
+.card:hover, .faq-card:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(40,64,52,.1); }
+.card-icon, .faq-icon { font-size: 1.5em; margin-bottom: 6px; }
+.card h3, .faq-card h3 { font-weight: 900; font-size: 1.05em; color: var(--green-deep); margin-bottom: 6px; }
+.card p, .faq-card p { font-size: .93em; color: var(--ink-dim); }
+.step { font-weight: 700; font-size: .92em; color: #6b5420; background: var(--gold-bg); padding: 1px 8px; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 2.1; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 10px 0 14px; font-size: .95em; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
+th { font-weight: 900; text-align: left; color: #fff; background: var(--green); padding: 9px 14px; font-size: .9em; }
+td { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--ink); background: #fff; }
+tr:nth-child(even) td { background: #f8fbf9; }
+
+.link-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.link-btn { display: inline-flex; align-items: center; gap: 9px; font-weight: 900; font-size: .95em; color: var(--green-deep) !important; text-decoration: none !important; padding: 11px 22px; background: #fff; border: 3px solid var(--green); border-radius: 999px; transition: all .15s; }
+.link-btn:hover { background: #effaf4; }
+
+.footer { text-align: center; padding: 40px 20px 36px; color: var(--ink-faint); }
+.footprints { font-size: 1.05em; letter-spacing: .55em; opacity: .5; margin-bottom: 12px; }
+.tagline { font-weight: 900; color: var(--ink-dim); letter-spacing: .06em; font-size: .95em; margin-bottom: 14px; }
+.footer-links { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.footer-links a { color: var(--ink-dim); text-decoration: none; font-size: .9em; font-weight: 700; }
+.footer-links a:hover { color: var(--green-deep); }
+.footer .copy { font-size: .82em; }
+
+.section { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.2,.8,.3,1), transform .6s cubic-bezier(.2,.8,.3,1); }
+.section.on { opacity: 1; transform: none; }
+.no-observer .section { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .section { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+@media (max-width: 560px) {
+  .section { padding: 24px 18px 20px; border-radius: 22px; }
+  .quest-nav { margin-top: -50px; }
+}
+@media print {
+  body, .section, .card, .faq-card, .note, .contact-note, .important, td { background: #fff; }
+  .hero { background: none; }
+  .quest-nav, .lang-switch, .footprints { display: none; }
+  .section { opacity: 1; transform: none; box-shadow: none; border-color: #ccc; }
+}
+
+.contact-form { margin-top: 18px; display: grid; gap: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact-form label { display: block; font-size: .88em; font-weight: 700; color: var(--ink-dim); }
+.contact-form input, .contact-form textarea { width: 100%; margin-top: 6px; padding: 11px 14px; font-family: var(--body); font-size: 1em; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 14px; outline: none; transition: border-color .15s; resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--green); }
+.contact-form button { cursor: pointer; justify-self: start; font-size: 1em; font-family: var(--body); }
+.contact-form button:disabled { opacity: .5; cursor: wait; }
+.hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status { font-weight: 700; font-size: .92em; min-height: 1.5em; margin: 0; }
+.form-status.ok { color: var(--green-deep); }
+.form-status.err { color: var(--red); }
+.cf-turnstile { margin: 2px 0; }
+@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lang-switch"><a href="./en/">English</a></div>
+  <div class="hero-content">
+    <div class="hero-icon"><img class="app-icon" src="./icon.png" alt="" width="84" height="84"><img src="./logo.png" alt="Strimo" width="230" height="101"></div>
+    <h1>サポート</h1>
+    <p>歩くほど、強くなる。 Strimo の使い方・困ったときのヘルプ</p>
+    <div class="hpbar" aria-hidden="true"><i></i></div>
+    <div class="badge">最終更新日: 2026年12月5日</div>
+  </div>
+</header>
+
+<nav class="quest-nav" aria-label="セクション">
+    <a href="#section">よくある質問</a>
+    <a href="#section-2">お問い合わせ</a>
+    <a href="#section-3">各種リンク</a>
+</nav>
+
+<main class="container">
+
+
+  <section class="section" id="section">
+    <span class="section-label">FAQ</span>
+    <h2>よくある質問</h2>
+    <p class="subtitle">つまずきやすいポイントをまとめました</p>
+
+    <div class="faq-grid">
+      <div class="faq-card">
+        <div class="faq-icon">👟</div>
+        <h3>歩数が反映されない</h3>
+        <p>iPhone の <span class="step">設定 &gt; プライバシーとセキュリティ &gt; ヘルスケア &gt; Strimo</span> で歩数の読み取りが許可されているか確認してください。Apple Watch をお使いの場合は、Watch 単体でも歩数を取得します。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">💾</div>
+        <h3>データが消えた / 復旧モードと表示される</h3>
+        <p>データ読み込みに失敗すると一時的な復旧モードで起動します。以前のデータは自動でバックアップに退避されています。<span class="step">アプリを再起動</span>すると通常モードで開けるか再試行されます。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">💳</div>
+        <h3>サブスクの解約・確認</h3>
+        <p>月額パス・月額パスライトの管理・解約は <span class="step">設定 &gt; Apple ID &gt; サブスクリプション</span> から行えます。月額パスライトには広告除去とエディタ全機能解放が含まれません。買い切り商品（広告除去・エディタ全機能解放）は一度の購入で永続的に有効で、機種変更したときはアプリ内の <span class="step">プレミアストア &gt; 購入を復元</span> で戻せます。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">📡</div>
+        <h3>すれ違いが動かない</h3>
+        <p>すれ違いは、近くにいる «すれ違いをオンにしているプレイヤー» と Bluetooth でカードを交換します。アプリの <span class="step">すれ違い</span> の画面でオンにし、iPhone の <span class="step">設定 &gt; Strimo &gt; Bluetooth</span> が許可されているか確認してください。オンにしておけば、アプリを閉じていても動きます。相手もオンにしている必要があるので、人の多い場所のほうが出会いやすくなります。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">🎨</div>
+        <h3>AI 画像生成について</h3>
+        <p>初めての AI 生成は無料です。1 日 2 回までは動画広告の視聴で解放でき（初回無料もこの 2 回のうち 1 回を使います）、それを超える分は 1 回 15SC で生成できます（1 日あたり合計 10 回まで）。AI 生成の広告は、ほかの広告のごほうびとは別に数えます。月額パスに加入中は、広告を見ずに解放できます。生成した画像はゲーム内で自由に使えます。ただし AI 生成物の権利の扱いは、使われた AI モデル・入力内容・各国の法令によって変わります。詳しくはアプリ内の利用規約 第8条をご確認ください。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">⚡</div>
+        <h3>SP が足りない</h3>
+        <p>SP（ステップポイント）は歩くとたまります（80 歩で 1 SP。1 日 50,000 歩ぶんまで）。はじめたばかりのときは、最初の冒険のために 80 SP をプレゼントしています。SP が尽きたときは、動画広告を見ると <span class="step">+30 SP</span> もらえます。広告は何回でも見られて、そのたびに SP・Gold・SC・全回復から選べます（SC だけ 1 日 5 回まで）。1 日に 5 回見ると宝箱が開きます。広告除去を購入済みなら、1 日 5 回までは広告を見ずに受け取れ、6 回目からは広告を見て受け取れます。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">⚔️</div>
+        <h3>ダンジョンで勝てない</h3>
+        <p>難易度を選ぶ画面に <span class="step">推奨 Lv.</span> が出ます。相棒のレベルが足りないときは、先に <span class="step">イージー</span>（無料で入れます）で育てるのがおすすめです。SP を EXP に変える、装備を整える、属性の相性を合わせる（相性が良いと 2 倍ダメージ）のも効果があります。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">📲</div>
+        <h3>機種変更・データの引き継ぎ</h3>
+        <p>前の端末で <span class="step">設定 &gt; アカウント</span> から Apple でサインインしておき、新しい端末で同じ Apple アカウントでサインインしてください。モンスター・レベル・Gold・SC・歩数の記録が戻ります。<strong>アイテム・装備・図鑑・すれ違いの履歴は端末にだけ保存されるため、引き継がれません。</strong>ゲストのままだと何も引き継げないのでご注意ください。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">🗑️</div>
+        <h3>アカウントを削除したい</h3>
+        <p>アプリ内の <span class="step">設定 &gt; アカウント</span> から削除できます。削除するとサーバー上のデータを含むすべてのデータが削除され、復元できません（障害に備えたバックアップには最大 30 日間残り、その後自動で消えます。課金の記録などは個人と結び付かない形で保持します。詳しくは<a href="https://kizzz9.github.io/strimo-privacy-policy/#section-5">プライバシーポリシー</a>）。<strong>月額パスの自動更新はアカウント削除では止まりません。</strong>先に <span class="step">設定 &gt; Apple ID &gt; サブスクリプション</span> から解約してください。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">🎁</div>
+        <h3>お知らせ・プレゼントはどこ？</h3>
+        <p>ホーム右上の <span class="step">ベル &gt; お知らせ</span> に届きます。ベルに封筒の印と数字が付いていたら未読があります。プレゼントには受け取り期限があり、受け取るには Apple でサインインしている必要があります（ゲストのままでは受け取れません）。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">💎</div>
+        <h3>SC を買ったのに増えない</h3>
+        <p>SC の購入にはサインインが必要です。通信が不安定だと反映が遅れることがあるので、アプリを開き直してください。それでも増えない場合は、Apple から届いた購入のメール（注文番号）を添えてお問い合わせください。返金は Apple への申請になります。返金されると、その分の SC は差し引かれます。</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">🛡️</div>
+        <h3>自分の作品やプロフィールが表示されなくなった</h3>
+        <p>通報を受けて、一時的に（原則 7 日間）ほかのプレイヤーから見えなくなっている場合があります。ホーム画面に «一部の公開を停止中» の帯が出るので、押すと理由と期間を確かめられます。間違いだと思う場合は、同じ画面から <strong>異議申し立て</strong> ができます（1 件につき 1 回）。運営が内容を確かめて判断します。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="section-2">
+    <span class="section-label">Contact</span>
+    <h2>お問い合わせ</h2>
+    <p class="subtitle">解決しない場合はこちらから</p>
+
+    <div class="contact-note">
+      <p>下のフォーム、またはアプリ内の <strong>設定 &gt; フィードバックを送る</strong> からご連絡いただけます。</p>
+    </div>
+    <form class="contact-form" id="contact-form" novalidate>
+      <div class="form-row">
+        <label>お名前（任意）<input type="text" name="name" maxlength="100" autocomplete="name"></label>
+        <label>返信用メール（任意）<input type="email" name="email" maxlength="200" autocomplete="email"></label>
+      </div>
+      <label>お問い合わせ内容<textarea name="message" required minlength="5" maxlength="2000" rows="5" placeholder="不具合の報告・ご質問・ご要望など、なんでもどうぞ"></textarea></label>
+      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAADv-5iOVlinTmIvp" data-theme="light" data-language="ja"></div>
+      <button type="submit" class="link-btn">▸ 送信する</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="section" id="section-3">
+    <span class="section-label">Links</span>
+    <h2>各種リンク</h2>
+    <p class="subtitle"></p>
+
+    <div class="link-row">
+      <a class="link-btn" href="https://kizzz9.github.io/strimo-privacy-policy/">
+        <span class="ic">🔒</span><span>プライバシーポリシー</span>
+      </a>
+      <a class="link-btn" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">
+        <span class="ic">📜</span><span>利用規約（Apple 標準使用許諾契約）</span>
+      </a>
+      <a class="link-btn" href="#section-2">
+        <span class="ic">✉️</span><span>お問い合わせ</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footprints" aria-hidden="true">👣 👣 👣</div>
+  <div class="tagline">歩くほど、強くなる。</div>
+  <div class="footer-links">
+    <a href="https://kizzz9.github.io/strimo-privacy-policy/">プライバシーポリシー</a>
+    <a href="#section-2">お問い合わせ</a>
+    <a href="./en/">English</a>
+    <a href="https://kizzz9.github.io/?lang=ja">kizzz9 Apps</a>
+  </div>
+  <p class="copy">&copy; 2026 Strimo. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) { document.documentElement.classList.add('no-observer'); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.section').forEach(function (s) { io.observe(s); });
+})();
+
+(function () {
+  var f = document.getElementById('contact-form');
+  if (!f) return;
+  var st = f.querySelector('.form-status');
+  var btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = f.message.value.trim();
+    if (msg.length < 5) { st.textContent = '5文字以上で入力してください。'; st.className = 'form-status err'; return; }
+    if (f.email.value.trim() && !f.email.checkValidity()) { st.textContent = 'メールアドレスの形式をご確認ください。'; st.className = 'form-status err'; return; }
+    var tsEl = f.querySelector('[name="cf-turnstile-response"]');
+    var token = tsEl ? tsEl.value : '';
+    if (!token) { st.textContent = 'ロボットでないことの確認を完了してください。'; st.className = 'form-status err'; return; }
+    btn.disabled = true; st.textContent = '...'; st.className = 'form-status';
+    fetch('https://ttnmovihngrtyflkuwws.supabase.co/functions/v1/web-contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: f.name.value, email: f.email.value, message: msg, website: f.website.value, lang: 'ja', token: token })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      st.textContent = '送信しました。ありがとうございます！'; st.className = 'form-status ok'; f.reset();
+    }).catch(function (err) {
+      var s = err && err.message;
+      if (s === '400') { st.textContent = '入力内容をご確認ください。'; }
+      else if (s === '403') { st.textContent = 'ロボットでないことの確認に失敗しました。もう一度チェックしてお試しください。'; }
+      else if (s === '429') { st.textContent = '送信が混み合っています。しばらく時間をおいてお試しください。'; }
+      else { st.textContent = '送信に失敗しました。時間をおいて再度お試しください。'; }
+      st.className = 'form-status err';
+    }).finally(function () { btn.disabled = false; if (window.turnstile) turnstile.reset(); });
+  });
+})();
+</script>
+</body>
+</html>

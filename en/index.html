@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#8fd0f4">
+<title>Strimo — Support</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700;900&display=swap');
+
+/* 明るい草原の絵柄（アプリの画面・招待のページ i/ とそろえる。2026-12-06） */
+:root {
+  --bg: #f6f3e8;
+  --cream: #fffdf6;
+  --panel-2: #f3f7f4;
+  --line: #e3ebe5;
+  --ink: #284034;
+  --ink-dim: #5a6e64;
+  --ink-faint: #8a9a91;
+  --green: #3dbe82;
+  --green-deep: #2a9a66;
+  --orange: #ffaa3c;
+  --blue: #5a96f0;
+  --pink: #ff8ca0;
+  --gold: #b07a00;
+  --gold-bg: #fff6dc;
+  --red: #d0485a;
+  --pixel: 'DotGothic16', monospace;
+  --body: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { font-family: var(--body); font-weight: 500; background: var(--bg); color: var(--ink); line-height: 1.85; -webkit-font-smoothing: antialiased; }
+::selection { background: #bfeedd; color: var(--ink); }
+
+/* ───────── hero（草原の絵） ───────── */
+.hero {
+  position: relative; padding: 64px 20px 0; text-align: center; overflow: hidden;
+  background: #8fd0f4 url('../bg.jpg') center 72% / cover no-repeat;
+  image-rendering: pixelated;
+}
+.hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 60px; background: linear-gradient(to top, var(--bg), transparent); pointer-events: none; }
+.hero-content { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 26px 22px 30px; margin-bottom: 70px;
+  background: rgba(255,253,246,.94); border: 4px solid #fff; border-radius: 32px; box-shadow: 0 14px 40px rgba(20,60,40,.25); image-rendering: auto;
+  animation: rise .7s cubic-bezier(.2,.8,.3,1) both; }
+.hero-icon img { width: 230px; max-width: 70%; height: auto; border-radius: 0; box-shadow: none; }
+.hero-icon .app-icon { display: block; width: 84px; height: 84px; margin: 0 auto 6px; border-radius: 20px; box-shadow: 0 6px 16px rgba(20,60,40,.25); }
+.hero h1 { font-family: var(--body); font-weight: 900; font-size: clamp(1.6em, 5vw, 2.2em); letter-spacing: .03em; margin: 8px 0 4px; color: var(--ink); }
+.hero p { color: var(--ink-dim); font-size: 1em; }
+.badge { display: inline-block; margin-top: 14px; padding: 4px 16px; font-size: .8em; font-weight: 700; color: #6b5420; background: var(--gold-bg); border: 2px solid #f0c860; border-radius: 999px; }
+.hpbar { display: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.lang-switch { position: absolute; top: 16px; right: 16px; z-index: 10; }
+.lang-switch a { font-weight: 700; font-size: .85em; color: var(--green-deep); text-decoration: none; padding: 6px 16px; background: #fff; border: 3px solid var(--green); border-radius: 999px; transition: all .15s; }
+.lang-switch a:hover { background: #effaf4; }
+
+/* ───────── 目次 ───────── */
+.quest-nav { max-width: 900px; margin: -46px auto 0; padding: 0 20px; position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.quest-nav a { font-weight: 700; font-size: .82em; color: var(--ink-dim); text-decoration: none; padding: 5px 14px; background: #fff; border: 2px solid var(--line); border-radius: 999px; box-shadow: 0 3px 0 var(--line); transition: all .15s; }
+.quest-nav a:hover, .quest-nav a:focus-visible { color: var(--green-deep); border-color: var(--green); }
+
+/* ───────── 節 = 白いカード ───────── */
+.container { max-width: 900px; margin: 0 auto; padding: 30px 20px 20px; }
+.section { position: relative; margin: 22px 0; padding: 30px 32px 26px; background: var(--cream); border: 3px solid #fff; border-radius: 28px; box-shadow: 0 6px 24px rgba(40,64,52,.08); }
+.section-label { display: inline-block; font-weight: 900; font-size: .72em; letter-spacing: .16em; text-transform: uppercase; color: #fff; background: var(--green); padding: 1px 12px; border-radius: 999px; margin-bottom: 8px; }
+.section h2 { font-weight: 900; font-size: 1.5em; letter-spacing: .02em; color: var(--ink); margin-bottom: 2px; }
+.section .subtitle { color: var(--ink-faint); font-size: .92em; margin-bottom: 16px; }
+.section .subtitle:empty { margin-bottom: 8px; }
+.section > p, .section > ul { margin-bottom: 14px; color: var(--ink); }
+.section > ul, .important ul { padding-left: 1.3em; }
+.section li { margin: 6px 0; }
+.section li::marker { color: var(--green); }
+.section a { color: var(--green-deep); font-weight: 700; text-decoration-color: rgba(42,154,102,.35); text-underline-offset: 3px; }
+.section a:hover { color: var(--green); }
+
+.important { position: relative; margin: 14px 0 14px; padding: 24px 22px 16px; background: var(--gold-bg); border: 2px dashed #f0c860; border-radius: 20px; }
+.important::before { content: '! IMPORTANT'; position: absolute; top: -13px; left: 16px; font-weight: 900; font-size: .72em; letter-spacing: .14em; color: #fff; background: var(--orange); padding: 2px 12px; border-radius: 999px; }
+.important > strong { display: block; margin-bottom: 8px; color: #8a5a00; font-size: 1.04em; }
+.important li strong, .section li strong { color: #8a5a00; }
+
+.note, .contact-note { margin-top: 12px; padding: 16px 20px; background: var(--panel-2); border-radius: 18px; border-left: 6px solid var(--green); }
+.note p, .contact-note p { margin: 4px 0; }
+
+.card-grid, .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 6px; }
+.card, .faq-card { padding: 18px 20px 16px; background: #fff; border: 2px solid var(--line); border-radius: 20px; transition: all .18s; }
+.card:hover, .faq-card:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(40,64,52,.1); }
+.card-icon, .faq-icon { font-size: 1.5em; margin-bottom: 6px; }
+.card h3, .faq-card h3 { font-weight: 900; font-size: 1.05em; color: var(--green-deep); margin-bottom: 6px; }
+.card p, .faq-card p { font-size: .93em; color: var(--ink-dim); }
+.step { font-weight: 700; font-size: .92em; color: #6b5420; background: var(--gold-bg); padding: 1px 8px; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 2.1; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 10px 0 14px; font-size: .95em; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
+th { font-weight: 900; text-align: left; color: #fff; background: var(--green); padding: 9px 14px; font-size: .9em; }
+td { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--ink); background: #fff; }
+tr:nth-child(even) td { background: #f8fbf9; }
+
+.link-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.link-btn { display: inline-flex; align-items: center; gap: 9px; font-weight: 900; font-size: .95em; color: var(--green-deep) !important; text-decoration: none !important; padding: 11px 22px; background: #fff; border: 3px solid var(--green); border-radius: 999px; transition: all .15s; }
+.link-btn:hover { background: #effaf4; }
+
+.footer { text-align: center; padding: 40px 20px 36px; color: var(--ink-faint); }
+.footprints { font-size: 1.05em; letter-spacing: .55em; opacity: .5; margin-bottom: 12px; }
+.tagline { font-weight: 900; color: var(--ink-dim); letter-spacing: .06em; font-size: .95em; margin-bottom: 14px; }
+.footer-links { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.footer-links a { color: var(--ink-dim); text-decoration: none; font-size: .9em; font-weight: 700; }
+.footer-links a:hover { color: var(--green-deep); }
+.footer .copy { font-size: .82em; }
+
+.section { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.2,.8,.3,1), transform .6s cubic-bezier(.2,.8,.3,1); }
+.section.on { opacity: 1; transform: none; }
+.no-observer .section { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .section { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+@media (max-width: 560px) {
+  .section { padding: 24px 18px 20px; border-radius: 22px; }
+  .quest-nav { margin-top: -50px; }
+}
+@media print {
+  body, .section, .card, .faq-card, .note, .contact-note, .important, td { background: #fff; }
+  .hero { background: none; }
+  .quest-nav, .lang-switch, .footprints { display: none; }
+  .section { opacity: 1; transform: none; box-shadow: none; border-color: #ccc; }
+}
+
+.contact-form { margin-top: 18px; display: grid; gap: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact-form label { display: block; font-size: .88em; font-weight: 700; color: var(--ink-dim); }
+.contact-form input, .contact-form textarea { width: 100%; margin-top: 6px; padding: 11px 14px; font-family: var(--body); font-size: 1em; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 14px; outline: none; transition: border-color .15s; resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--green); }
+.contact-form button { cursor: pointer; justify-self: start; font-size: 1em; font-family: var(--body); }
+.contact-form button:disabled { opacity: .5; cursor: wait; }
+.hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status { font-weight: 700; font-size: .92em; min-height: 1.5em; margin: 0; }
+.form-status.ok { color: var(--green-deep); }
+.form-status.err { color: var(--red); }
+.cf-turnstile { margin: 2px 0; }
+@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lang-switch"><a href="../">日本語</a></div>
+  <div class="hero-content">
+    <div class="hero-icon"><img class="app-icon" src="../icon.png" alt="" width="84" height="84"><img src="../logo.png" alt="Strimo" width="230" height="101"></div>
+    <h1>Support</h1>
+    <p>Walk to Evolve. Help and answers for getting the most out of Strimo.</p>
+    <div class="hpbar" aria-hidden="true"><i></i></div>
+    <div class="badge">Last updated: December 5, 2026</div>
+  </div>
+</header>
+
+<nav class="quest-nav" aria-label="Sections">
+    <a href="#frequently-asked-questions">Frequently Asked Questions</a>
+    <a href="#contact-us">Contact Us</a>
+    <a href="#links">Links</a>
+</nav>
+
+<main class="container">
+
+
+  <section class="section" id="frequently-asked-questions">
+    <span class="section-label">FAQ</span>
+    <h2>Frequently Asked Questions</h2>
+    <p class="subtitle">Quick answers to common questions</p>
+
+    <div class="faq-grid">
+      <div class="faq-card">
+        <div class="faq-icon">👟</div>
+        <h3>My steps aren't showing up</h3>
+        <p>Make sure step reading is allowed under <span class="step">Settings &gt; Privacy &amp; Security &gt; Health &gt; Strimo</span> on your iPhone. If you use an Apple Watch, it also counts steps on its own.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">💾</div>
+        <h3>My data is gone / "recovery mode"</h3>
+        <p>If data fails to load, the app starts in a temporary recovery mode. Your previous data is automatically backed up. <span class="step">Restart the app</span> to retry opening in normal mode.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">💳</div>
+        <h3>Managing or cancelling a subscription</h3>
+        <p>Manage or cancel the Monthly Pass or Monthly Pass Lite under <span class="step">Settings &gt; Apple ID &gt; Subscriptions</span>. Monthly Pass Lite does not include Remove Ads or the full editor unlock. One-time purchases (Remove Ads, Full Editor) stay active permanently; on a new device, get them back with <span class="step">Premium Store &gt; Restore Purchases</span> in the app.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">📡</div>
+        <h3>Nearby (pass-by) isn't working</h3>
+        <p>Pass-by swaps cards over Bluetooth with nearby players who also have it turned on. Turn it on in the app's pass-by screen, and check that <span class="step">Settings &gt; Strimo &gt; Bluetooth</span> is allowed on your iPhone. Once it is on, it keeps working even when the app is closed. The other player needs it on too, so busy places work best.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">🎨</div>
+        <h3>About AI image generation</h3>
+        <p>Your very first AI generation is free. Up to 2 generations a day can be unlocked by watching a rewarded ad (that free first one uses up one of the 2), and beyond that each costs 15 SC (up to 10 per day in total). AI generation ads are counted separately from the other ad rewards. With the Monthly Pass you can unlock them without watching an ad. You are free to use the images you generate inside the game. Note that how rights in AI-generated images work depends on the AI model, what you put in, and the laws where you are — see Article 8 of the Terms of Service in the app.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">⚡</div>
+        <h3>I don't have enough SP</h3>
+        <p>SP (Step Points) build up as you walk: 1 SP for every 80 steps, counting up to 50,000 steps a day. New players get 80 SP as a gift for their first adventure. When you run out, watch a rewarded ad for <span class="step">+30 SP</span>. You can watch ads as many times as you like and choose SP, Gold, SC or a full heal each time (SC is limited to 5 a day). Watching 5 ads in a day opens a treasure chest. With Remove Ads you can claim up to 5 a day without watching, and after that by watching an ad.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">⚔️</div>
+        <h3>I can't win in a dungeon</h3>
+        <p>The difficulty screen shows a <span class="step">Recommended Lv.</span> If your partner is below it, train on <span class="step">Easy</span> first (it is free to enter). Converting SP to EXP, upgrading equipment and using a good attribute matchup (2× damage) also help.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">📲</div>
+        <h3>Moving to a new device</h3>
+        <p>Sign in with Apple on your old device under <span class="step">Settings &gt; Account</span>, then sign in with the same Apple Account on the new one. Your monsters, level, Gold, SC and step history come back. <strong>Items, equipment, the Compendium and pass-by history are stored only on the device and do not carry over.</strong> Guest data cannot be carried over at all.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">🗑️</div>
+        <h3>I want to delete my account</h3>
+        <p>You can delete it from <span class="step">Settings &gt; Account</span> in the app. Deletion removes all data, including data on the server, and cannot be undone (it may remain in our outage backups for up to 30 days before being deleted automatically, and purchase records are kept in a form that is not linked to you — see the <a href="https://kizzz9.github.io/strimo-privacy-policy/en/#data-retention">Privacy Policy</a>). <strong>Deleting your account does not stop the Monthly Pass from auto-renewing.</strong> Cancel it first in <span class="step">Settings &gt; Apple ID &gt; Subscriptions</span>.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">🎁</div>
+        <h3>Where are announcements and gifts?</h3>
+        <p>They arrive in <span class="step">the bell at the top right &gt; News</span>. An envelope mark with a number on the bell means you have unread news. Gifts have a deadline, and you need to be signed in with Apple to receive them (guests cannot receive gifts).</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">💎</div>
+        <h3>I bought SC but my balance did not go up</h3>
+        <p>Buying SC requires signing in. If your connection is unstable it can take a moment, so reopen the app. If it still has not arrived, contact us with the purchase email from Apple (order ID). Refunds are requested from Apple; when a refund is issued, that amount of SC is deducted.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-icon">🛡️</div>
+        <h3>My artwork or profile is no longer shown</h3>
+        <p>After a report, it may be hidden from other players for a while (usually 7 days). A banner saying some of your content is on hold appears on the Home screen; tap it to see the reason and how long. If you think it is a mistake, you can <strong>appeal</strong> from the same screen (once per case). The operator reviews it and decides.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact-us">
+    <span class="section-label">Contact</span>
+    <h2>Contact Us</h2>
+    <p class="subtitle">Still stuck? Reach out here</p>
+
+    <div class="contact-note">
+      <p>Use the form below, or reach us from <strong>Settings &gt; Send Feedback</strong> in the app.</p>
+    </div>
+    <form class="contact-form" id="contact-form" novalidate>
+      <div class="form-row">
+        <label>Name (optional)<input type="text" name="name" maxlength="100" autocomplete="name"></label>
+        <label>Reply email (optional)<input type="email" name="email" maxlength="200" autocomplete="email"></label>
+      </div>
+      <label>Message<textarea name="message" required minlength="5" maxlength="2000" rows="5" placeholder="Bug reports, questions, and suggestions are all welcome"></textarea></label>
+      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAADv-5iOVlinTmIvp" data-theme="light" data-language="en"></div>
+      <button type="submit" class="link-btn">▸ Send</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="section" id="links">
+    <span class="section-label">Links</span>
+    <h2>Links</h2>
+    <p class="subtitle"></p>
+
+    <div class="link-row">
+      <a class="link-btn" href="https://kizzz9.github.io/strimo-privacy-policy/en/">
+        <span class="ic">🔒</span><span>Privacy Policy</span>
+      </a>
+      <a class="link-btn" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">
+        <span class="ic">📜</span><span>Terms of Use (Apple Standard EULA)</span>
+      </a>
+      <a class="link-btn" href="#contact-us">
+        <span class="ic">✉️</span><span>Contact Us</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footprints" aria-hidden="true">👣 👣 👣</div>
+  <div class="tagline">WALK TO EVOLVE.</div>
+  <div class="footer-links">
+    <a href="https://kizzz9.github.io/strimo-privacy-policy/en/">Privacy Policy</a>
+    <a href="#contact-us">Contact</a>
+    <a href="../">日本語</a>
+    <a href="https://kizzz9.github.io/?lang=en">kizzz9 Apps</a>
+  </div>
+  <p class="copy">&copy; 2026 Strimo. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) { document.documentElement.classList.add('no-observer'); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.section').forEach(function (s) { io.observe(s); });
+})();
+
+(function () {
+  var f = document.getElementById('contact-form');
+  if (!f) return;
+  var st = f.querySelector('.form-status');
+  var btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = f.message.value.trim();
+    if (msg.length < 5) { st.textContent = 'Please enter at least 5 characters.'; st.className = 'form-status err'; return; }
+    if (f.email.value.trim() && !f.email.checkValidity()) { st.textContent = 'Please check the email address format.'; st.className = 'form-status err'; return; }
+    var tsEl = f.querySelector('[name="cf-turnstile-response"]');
+    var token = tsEl ? tsEl.value : '';
+    if (!token) { st.textContent = 'Please complete the "I am not a robot" check.'; st.className = 'form-status err'; return; }
+    btn.disabled = true; st.textContent = '...'; st.className = 'form-status';
+    fetch('https://ttnmovihngrtyflkuwws.supabase.co/functions/v1/web-contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: f.name.value, email: f.email.value, message: msg, website: f.website.value, lang: 'en', token: token })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      st.textContent = 'Sent! Thank you for your feedback.'; st.className = 'form-status ok'; f.reset();
+    }).catch(function (err) {
+      var s = err && err.message;
+      if (s === '400') { st.textContent = 'Please check your input.'; }
+      else if (s === '403') { st.textContent = 'Human verification failed. Please complete the check and try again.'; }
+      else if (s === '429') { st.textContent = 'Too many requests right now. Please try again later.'; }
+      else { st.textContent = 'Failed to send. Please try again later.'; }
+      st.className = 'form-status err';
+    }).finally(function () { btn.disabled = false; if (window.turnstile) turnstile.reset(); });
+  });
+})();
+</script>
+</body>
+</html>

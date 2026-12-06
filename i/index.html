@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#7cc4f0">
+<title>Strimo への招待</title>
+<meta property="og:title" content="Strimo への招待">
+<meta property="og:description" content="歩くほど、強くなる。毎日の歩数でモンスターを育てて、ダンジョンを冒険するゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kizzz9.github.io/strimo-support/i/ogp.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Strimo への招待。2 人とも 50 スタークリスタル">
+<meta property="og:site_name" content="Strimo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kizzz9.github.io/strimo-support/i/ogp.png?v=2">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=DotGothic16&display=swap');
+
+:root {
+  --ink: #284034;
+  --ink-dim: #5a6e64;
+  --cream: #fffdf6;
+  --green: #3dbe82;
+  --green-deep: #2a9a66;
+  --orange: #ffaa3c;
+  --blue: #5a96f0;
+  --pink: #ff8ca0;
+  --gold: #e0a400;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: 44px 16px 0;
+  background: #8fd0f4 url('bg.jpg') center bottom / cover no-repeat fixed;
+  image-rendering: pixelated;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  position: relative;
+  width: 100%; max-width: 400px;
+  background: var(--cream);
+  border: 4px solid #fff;
+  border-radius: 32px;
+  box-shadow: 0 14px 40px rgba(20, 60, 40, .28);
+  padding: 40px 22px 24px;
+  text-align: center;
+  image-rendering: auto;
+}
+.ribbon {
+  position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--pink); color: #fff;
+  border: 4px solid #fff; border-radius: 999px;
+  padding: 4px 20px;
+  font-weight: 900; font-size: .95em;
+}
+.app-icon { display: block; width: 84px; height: 84px; margin: 4px auto 6px; border-radius: 20px; box-shadow: 0 6px 16px rgba(20,60,40,.22); }
+.logo { width: 220px; max-width: 70%; display: block; margin: 0 auto; }
+h1 { font-weight: 900; font-size: 1.55em; margin-top: 10px; letter-spacing: .02em; }
+.lede { color: var(--ink-dim); font-weight: 500; font-size: .95em; margin-top: 2px; }
+.flow { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 14px; }
+.flow span { color: #fff; font-weight: 900; font-size: .85em; padding: 3px 14px; border-radius: 999px; }
+.flow i { color: #9aa59f; font-style: normal; font-weight: 900; }
+.monsters { width: 260px; max-width: 80%; margin: 16px auto 0; display: block; image-rendering: pixelated; }
+.gift {
+  margin-top: 16px; padding: 12px 14px;
+  background: #fff6dc; border: 2px dashed #f0c860; border-radius: 18px;
+  font-size: .88em; font-weight: 500; color: #6b5420;
+}
+.code-label { margin-top: 18px; font-size: .8em; color: var(--ink-dim); font-weight: 700; }
+.code {
+  font-family: 'DotGothic16', monospace;
+  font-size: 1.9em; letter-spacing: .16em;
+  color: var(--ink);
+  background: #fff; border: 3px solid #e6eee9; border-radius: 16px;
+  padding: 6px 6px 4px; margin-top: 4px;
+  user-select: all; -webkit-user-select: all;
+}
+.cta, .cta-2 {
+  display: block; width: 100%;
+  margin-top: 16px; padding: 14px 18px;
+  font-family: inherit; font-weight: 900; font-size: 1.02em;
+  border-radius: 999px; text-decoration: none; cursor: pointer;
+  transition: transform .1s ease, filter .15s ease;
+}
+.cta { color: #fff; background: var(--green); border: none; box-shadow: 0 5px 0 var(--green-deep); }
+.cta:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--green-deep); }
+.cta-2 { margin-top: 12px; color: var(--green-deep); background: #fff; border: 3px solid var(--green); }
+.copied { min-height: 1.4em; margin-top: 8px; font-size: .84em; font-weight: 700; color: var(--green-deep); }
+.steps {
+  text-align: left; margin-top: 16px; padding: 12px 14px 12px 32px;
+  background: #f3f7f4; border-radius: 18px;
+  font-size: .84em; color: var(--ink-dim); font-weight: 500;
+}
+.steps li + li { margin-top: 4px; }
+.error { margin-top: 18px; color: #d0485a; font-size: .92em; font-weight: 700; }
+.sub { display: block; margin: 16px 0 28px; color: #fff; font-size: .85em; font-weight: 700; text-decoration: none; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="ribbon" id="ribbon">招待が届きました</div>
+  <img class="app-icon" src="../icon.png" alt="" width="84" height="84">
+  <img class="logo" src="logo.png" alt="Strimo">
+  <h1 id="title">歩くほど、強くなる。</h1>
+  <p class="lede" id="lede"></p>
+  <div class="flow">
+    <span style="background:var(--green)" id="f1">歩く</span><i>›</i>
+    <span style="background:var(--orange)" id="f2">育てる</span><i>›</i>
+    <span style="background:var(--blue)" id="f3">冒険する</span>
+  </div>
+  <img class="monsters" src="monsters.png" alt="">
+
+  <div id="body">
+    <p class="gift" id="gift"></p>
+    <div class="code-label" id="codeLabel">招待コード</div>
+    <div class="code" id="code"></div>
+
+    <button class="cta" id="copy" type="button">コードをコピーして App Store へ</button>
+    <div class="copied" id="copied" aria-live="polite"></div>
+    <a class="cta-2" id="open" href="#">アプリを持っている人はこちら</a>
+
+    <ol class="steps" id="steps"></ol>
+  </div>
+  <p class="error" id="error" hidden></p>
+</main>
+<a class="sub" id="support" href="https://kizzz9.github.io/strimo-support/">Strimo のサポートページ</a>
+
+<script>
+// App Store プロダクトページ（ID は App Store Connect の Apple ID）
+const APP_URL = 'https://apps.apple.com/app/id6759969308';
+// 招待コードの形（サーバーの invite_codes の CHECK と同じ。紛らわしい I・L・O・0・1 は使わない）
+const CODE_RE = /^[A-HJ-KM-NP-Z2-9]{8}$/;
+
+const JA = (navigator.language || 'en').toLowerCase().startsWith('ja');
+const T = {
+  ribbon:  JA ? '招待が届きました' : "You're invited!",
+  title:   JA ? '歩くほど、強くなる。' : 'Walk to Evolve.',
+  lede:    JA ? '毎日の歩数でモンスターを育てて、ダンジョンを冒険するゲーム' : 'Raise Monsters with your daily steps and explore dungeons.',
+  flow:    JA ? ['歩く', '育てる', '冒険する'] : ['Walk', 'Raise', 'Explore'],
+  gift:    JA ? 'このコードで始めて最初のダンジョンをクリアすると、ゲーム内のスタークリスタル 50 個をプレゼント。限定のカード枠も付きます。'
+              : 'Start with this code and clear your first dungeon to get 50 Star Crystals (in-game currency) and a limited card frame.',
+  label:   JA ? '招待コード' : 'Invite code',
+  copy:    JA ? 'コードをコピーして App Store へ' : 'Copy code and go to the App Store',
+  copied:  JA ? 'コピーしました。App Store を開きます…' : 'Copied. Opening the App Store…',
+  copyNg:  JA ? 'コピーできませんでした。上のコードを長押ししてコピーしてください' : "Couldn't copy. Press and hold the code above to copy it.",
+  open:    JA ? 'アプリを持っている人はこちら' : 'Already have the app? Open it',
+  steps:   JA ? [
+             'このページでコードをコピーして、Strimo を入れる',
+             'アプリで «設定 → アカウント» からサインイン',
+             '«設定 → Strimo に招待» の «貼る» ボタンでコードを入れる（はじめてから 7 日以内）',
+             '最初のダンジョンをクリアすると、お知らせ（ベルのマーク）に届く'
+           ] : [
+             'Copy the code on this page and install Strimo',
+             'Sign in from Settings → Account in the app',
+             'Paste the code in Settings → Invite to Strimo (within 7 days of starting)',
+             'Clear your first dungeon, and the reward arrives in Announcements (the bell)'
+           ],
+  invalid: JA ? 'このリンクの招待コードが読み取れませんでした。送ってくれた人に、コードを直接聞いてください。'
+              : "We couldn't read the invite code in this link. Ask the person who sent it for the code.",
+  support: JA ? 'Strimo のサポートページ' : 'Strimo support',
+};
+
+document.documentElement.lang = JA ? 'ja' : 'en';
+document.getElementById('ribbon').textContent = T.ribbon;
+document.getElementById('title').textContent = T.title;
+document.getElementById('gift').textContent = T.gift;
+['f1', 'f2', 'f3'].forEach((id, i) => { document.getElementById(id).textContent = T.flow[i]; });
+document.getElementById('lede').textContent = T.lede;
+document.getElementById('codeLabel').textContent = T.label;
+document.getElementById('support').textContent = T.support;
+
+/** ?c= のコードを読む（小文字・ハイフン入りも受ける） */
+function codeFromLocation() {
+  const raw = new URLSearchParams(location.search).get('c') || '';
+  const code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return CODE_RE.test(code) ? code : '';
+}
+
+const code = codeFromLocation();
+if (!code) {
+  document.getElementById('body').hidden = true;
+  const error = document.getElementById('error');
+  error.textContent = T.invalid;
+  error.hidden = false;
+} else {
+  document.getElementById('code').textContent = code;
+  const steps = document.getElementById('steps');
+  for (const text of T.steps) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    steps.appendChild(li);
+  }
+
+  const open = document.getElementById('open');
+  open.textContent = T.open;
+  // アプリの招待の画面がコード入りで開く（DeepLinkRouter の strimo://invite）
+  open.href = 'strimo://invite?code=' + encodeURIComponent(code);
+
+  const copy = document.getElementById('copy');
+  const copied = document.getElementById('copied');
+  copy.textContent = T.copy;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      copied.textContent = T.copied;
+      // コピーできたのを読めるだけ待ってから App Store へ
+      setTimeout(() => { location.href = APP_URL; }, 700);
+    } catch (e) {
+      copied.textContent = T.copyNg;
+    }
+  });
+}
+</script>
+</body>
+</html>
